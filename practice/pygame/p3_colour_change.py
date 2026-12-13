@@ -13,4 +13,44 @@ import random
 
 import pygame
 
-# Put the code from the guide here.
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Exercise P3 - Colour Change")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 36)
+
+bg_color = (40, 44, 52)
+label = "Press SPACE for random | R, G, B for colours"
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                bg_color = (
+                    random.randint(0, 255),
+                    random.randint(0, 255),
+                    random.randint(0, 255),
+                )
+                label = f"Random Colour: {bg_color}"
+            elif event.key == pygame.K_r:
+                bg_color = (220, 38, 38)
+                label = "Red (R)"
+            elif event.key == pygame.K_g:
+                bg_color = (22, 163, 74)
+                label = "Green (G)"
+            elif event.key == pygame.K_b:
+                bg_color = (37, 99, 235)
+                label = "Blue (B)"
+
+    screen.fill(bg_color)
+    text = font.render(label, True, (255, 255, 255))
+    screen.blit(text, text.get_rect(center=(WIDTH // 2, HEIGHT // 2)))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
