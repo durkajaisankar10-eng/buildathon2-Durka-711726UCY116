@@ -12,4 +12,24 @@ Task: a page with a form asking for your favourite food.
 5. "Your turn": add the meal dropdown from the guide, so these files show YOUR work.
 6. Push your practice (see the end of 03-PRACTICE.md).
 """
-# Put the code from the guide here (start with: from flask import ...).
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    message = None
+    if request.method == "POST":
+        food = request.form.get("food", "").strip()
+        meal = request.form.get("meal", "").strip()
+        if food:
+            if meal:
+                message = f"Nice, {food} is tasty! (Meal: {meal})"
+            else:
+                message = f"Nice, {food} is tasty!"
+    return render_template("food.html", message=message)
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=8000)
